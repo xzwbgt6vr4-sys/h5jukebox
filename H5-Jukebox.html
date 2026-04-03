@@ -183,6 +183,16 @@ h1.logo{font-size:36px;font-weight:900;letter-spacing:.12em;color:#f5c518;text-s
       <button class="opt-btn" data-chart="100">🥉 Top 100</button>
     </div>
   </div>
+  <div class="card">
+    <div class="card-title">🔢 Anzahl Runden</div>
+    <div class="row-wrap" id="rounds-group">
+      <button class="opt-btn" data-rounds="5">5</button>
+      <button class="opt-btn active" data-rounds="10">10</button>
+      <button class="opt-btn" data-rounds="15">15</button>
+      <button class="opt-btn" data-rounds="20">20</button>
+      <button class="opt-btn" data-rounds="30">30</button>
+    </div>
+  </div>
   <button class="big-btn" id="btn-to-players">👥 SPIELER EINGEBEN</button>
 </div>
 </div>
@@ -455,6 +465,14 @@ document.querySelectorAll("#chart-group .opt-btn").forEach(function(btn){
   btn.addEventListener("click", function(){
     document.querySelectorAll("#chart-group .opt-btn").forEach(function(b){ b.classList.remove("active"); });
     btn.classList.add("active");
+  });
+});
+
+document.querySelectorAll("#rounds-group .opt-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("#rounds-group .opt-btn").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    state.totalRounds = parseInt(btn.dataset.rounds);
   });
 });
 
